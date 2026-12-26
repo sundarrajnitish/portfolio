@@ -124,7 +124,7 @@ Demos.register('scada', (el, { T, h, onLang, loop }) => {
 
   /* ---------- build the one-line ---------- */
   const NS = 'http://www.w3.org/2000/svg';
-  const svg = h('svg', { class: 'd-svg scada', viewBox: '0 0 1000 610', role: 'img' });
+  const svg = h('svg', { class: 'd-svg scada', viewBox: '0 0 1000 610', role: 'group' });
   const kpis = h('div', { class: 'd-kpis' });
   const logBox = h('div', { class: 'd-log' });
   const ctl = h('div', { class: 'd-row' });
@@ -158,6 +158,7 @@ Demos.register('scada', (el, { T, h, onLang, loop }) => {
   const label = (x, y, txt, cls = '', anchor = 'middle') => svg.append(h('text', { x, y, class: cls, 'text-anchor': anchor }, txt));
 
   function build() {
+    svg.setAttribute('aria-label', T('2N one-line diagram with switchable breakers', 'Schéma unifilaire 2N à disjoncteurs commandables'));
     svg.textContent = '';
     for (const k in parts) delete parts[k];
     for (const s of SIDES) {
@@ -179,7 +180,7 @@ Demos.register('scada', (el, { T, h, onLang, loop }) => {
       add(s + 'genSym', h('circle', { cx: gx, cy: 160, r: 21, class: 'eq' }));
       label(gx, 165, 'G', 'big');
       label(gx, 126, 'GEN-' + s, 'big');
-      add(s + 'genTxt', h('text', { x: gx, y: 200, 'text-anchor': 'middle' }, ''));
+      add(s + 'genTxt', h('text', { x: gx + (s === 'A' ? -12 : 12), y: 198, 'text-anchor': anc }, ''));   // beside the conductor, not under it
       line(s + 'genOut', [[gx, 181], [gx, 205]]);
       brk(s, 'GB', gx, 213);
       line(s + 'genOut2', [[gx, 221], [gx, 256], [m(222), 256]]);
@@ -210,7 +211,7 @@ Demos.register('scada', (el, { T, h, onLang, loop }) => {
       label(x, 410, T('UPS-', 'ASI-') + s, 'big');
       add(s + 'battBg', h('rect', { x: x - 30, y: 420, width: 60, height: 9, rx: 3, fill: 'rgba(255,255,255,.08)' }));
       add(s + 'battFill', h('rect', { x: x - 30, y: 420, width: 60, height: 9, rx: 3, fill: '#30d158' }));
-      add(s + 'upsTxt', h('text', { x, y: 440, 'text-anchor': 'middle' }, ''));
+      add(s + 'upsTxt', h('text', { x, y: 440, 'text-anchor': 'middle', style: 'font-size:10.5px' }, ''));
       line(s + 'upsOut', [[x, 444], [x, 462]]);
       brk(s, 'UOB', x, 470);
       const pduY = s === 'A' ? 505 : 520;

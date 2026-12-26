@@ -48,7 +48,7 @@ Demos.register('softhub', (el, { T, h, onLang }) => {
           h('button', { class: 'd-btn' + (cart.has(p.id) ? ' on' : ''), disabled: busy, onclick: () => { cart.has(p.id) ? cart.delete(p.id) : cart.add(p.id); idemKey = null; renderShop(); } },
             cart.has(p.id) ? T('In cart', 'Au panier') : T('Add', 'Ajouter'))))),
       h('div', { class: 'd-row', style: 'justify-content:space-between' },
-        h('select', { class: 'd-select', onchange: (e) => { card = +e.target.value; idemKey = null; } },
+        h('select', { class: 'd-select', 'aria-label': T('Test card', 'Carte de test'), onchange: (e) => { card = +e.target.value; idemKey = null; } },
           ...CARDS.map((c, i) => h('option', { value: i, selected: i === card }, `${c.n} · ${T(c.en, c.fr)}`))),
         h('button', { class: 'd-btn primary', disabled: !cart.size, onclick: pay }, `${T('Pay', 'Payer')} C$${total}`)),
       h('p', { class: 'd-label' }, T('The browser never sends an amount: λ shop prices the cart from the catalogue.', 'Le navigateur n’envoie jamais de montant : λ shop calcule le prix du panier à partir du catalogue.')),

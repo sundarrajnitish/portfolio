@@ -110,7 +110,7 @@ done:   lw   $10, 0($0)      # F0..F3
   /* ---------- UI ---------- */
   const presetRow = h('div', { class: 'd-row' });
   const ctl = h('div', { class: 'd-row' });
-  const pipe = h('div', { class: 'mp-pipe' });
+  const pipe = h('div', { class: 'mp-pipe', tabindex: 0, role: 'group', 'aria-label': 'Pipeline' });
   const events = h('div', { class: 'mp-events' });
   const diagram = h('div', { class: 'mp-diag' });
   const side = h('div', { class: 'd-col' });
@@ -152,7 +152,7 @@ done:   lw   $10, 0($0)      # F0..F3
       h('button', { class: 'd-btn', onclick: () => { running = !running; draw(); } }, running ? T('Pause', 'Pause') : T('Run', 'Exécuter')),
       h('button', { class: 'd-btn', onclick: () => { load(src); draw(); } }, T('Reset', 'Réinitialiser')),
       h('span', { class: 'd-label' }, T('speed', 'vitesse')),
-      h('input', { type: 'range', min: 1, max: 12, value: speed, style: 'width:110px', oninput: (e) => { speed = +e.target.value; } }),
+      h('input', { type: 'range', min: 1, max: 12, value: speed, style: 'width:110px', 'aria-label': T('Clock speed', 'Vitesse d’horloge'), oninput: (e) => { speed = +e.target.value; } }),
     );
     details.querySelector('summary').textContent = T('Edit the program (MIPS assembly)', 'Modifier le programme (assembleur MIPS)');
     details.querySelector('.d-btn').textContent = T('Assemble & load', 'Assembler et charger');

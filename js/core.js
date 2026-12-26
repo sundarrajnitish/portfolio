@@ -54,10 +54,10 @@
       loop(fn) {
         const L = { fn, last: 0, id: 0 };
         const tick = (now) => {
+          L.id = requestAnimationFrame(tick);              // booked first, so an error in fn cannot end the loop
           const dt = L.last ? Math.min((now - L.last) / 1000, 0.1) : 0;
           L.last = now;
-          if (visible) fn(dt, now / 1000);
-          L.id = requestAnimationFrame(tick);
+          if (visible && el.clientWidth) fn(dt, now / 1000); // no width: the demo sits in a closed tab
         };
         L.id = requestAnimationFrame(tick);
         loops.push(L);

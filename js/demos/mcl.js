@@ -124,7 +124,7 @@ Demos.register('mcl', (el, { T, h, onLang, loop, fitCanvas }) => {
     bScatter.textContent = T('Scatter particles', 'Disperser les particules');
     bKidnap.textContent = T('Kidnap the robot', 'Kidnapper le robot');
     augBtn.textContent = T('Augmented MCL', 'MCL augmenté');
-    sLbl.textContent = T('Particles', 'Particules');
+    sLbl.textContent = T('Particles', 'Particules'); slider.setAttribute('aria-label', sLbl.textContent);
     nLbl.textContent = N;
   }
   labels(); onLang(labels);

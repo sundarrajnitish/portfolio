@@ -64,6 +64,7 @@ Demos.register('calc', (el, { T, h, onLang }) => {
 
   function draw() {
     sel.replaceChildren(...M.BUGS.map((b) => h('option', { value: b.id, selected: b.id === bug }, `${b.id ? 'Bug ' + b.id + ' · ' : ''}${T(b.name, FR[b.id])}`)));
+    sel.setAttribute('aria-label', T('Bug to inject', 'Bogue à injecter'));
     bRun.textContent = T('Run regression', 'Lancer la régression');
     bAll.textContent = T('Run every bug', 'Tester tous les bogues');
     const kids = [];

@@ -38,6 +38,7 @@ Demos.register('dds', (el, { T, h, onLang, loop, fitCanvas }) => {
   const h3 = (v) => '0x' + (v & 1023).toString(16).toUpperCase().padStart(3, '0');
   function draw() {
     el.querySelector('#ddsl').textContent = T('Frequency tuning word (FTW)', 'Mot d’accord en fréquence (FTW)');
+    slider.setAttribute('aria-label', T('Frequency tuning word', 'Mot d’accord en fréquence')); sel.setAttribute('aria-label', T('Netlist bug to plant', 'Bogue à planter dans la netlist'));
     sel.replaceChildren(...BUGS.map((b, i) => h('option', { value: i, selected: i === bug }, T(b.en, b.fr))));
     bCheck.textContent = T('Check equivalence', 'Vérifier l’équivalence');
     if (!check) { verdict.replaceChildren(h('p', { class: 'd-label' }, T('Exhaustive: every one of the 1,024 phase values, RTL vs netlist.', 'Exhaustif : chacune des 1 024 valeurs de phase, RTL contre netlist.'))); return; }

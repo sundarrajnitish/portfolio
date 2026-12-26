@@ -58,7 +58,7 @@ Demos.register('farme', (el, { T, h, onLang, loop, fitCanvas }) => {
     ` }),
   h('div', { class: 'd-grid2' }, h('div', { class: 'd-col' }, cv, h('div', { class: 'd-row' }, bStart, ctlLbl, h('div', { style: 'flex:1;min-width:140px' }, sl), slLbl)), phone));
 
-  function labels() { bStart.textContent = T('Start a new run', 'Nouvelle plantation'); ctlLbl.textContent = T('Hill spacing', 'Espacement'); }
+  function labels() { bStart.textContent = T('Start a new run', 'Nouvelle plantation'); ctlLbl.textContent = T('Hill spacing', 'Espacement'); sl.setAttribute('aria-label', ctlLbl.textContent); }
   function drawPhone() {
     const st = S.stopped ? 'STOP' : S.state;
     const r = (k, v, c = '') => h('div', { class: 'row' }, h('span', { class: 'muted' }, k), h('b', { class: c }, v));

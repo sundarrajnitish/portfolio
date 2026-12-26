@@ -58,7 +58,7 @@ Demos.register('plotter', (el, { T, h, onLang, loop, fitCanvas }) => {
   }
 
   const cv = h('canvas', { class: 'd-canvas' });
-  const list = h('div', { class: 'd-log', style: 'max-height:268px;height:268px' });
+  const list = h('div', { class: 'd-log', tabindex: 0, role: 'group', 'aria-label': 'G-code', style: 'max-height:268px;height:268px' });
   const input = h('input', { class: 'd-input', maxlength: 18, value: text, style: 'flex:1;min-width:160px', onkeydown: (e) => { if (e.key === 'Enter') { text = input.value || ' '; start(); } } });
   const bPlot = h('button', { class: 'd-btn primary', onclick: () => { text = input.value || ' '; start(); } });
   const info = h('span', { class: 'd-label' });

@@ -53,7 +53,7 @@ Demos.register('auction', (el, { T, h, onLang, loop }) => {
     ` }), box, toast);
   function note(msg, cls) { toast.textContent = msg; toast.className = 'd-label ' + cls; }
 
-  const input = h('input', { class: 'd-input', type: 'number', style: 'width:110px' });
+  const input = h('input', { class: 'd-input', type: 'number', style: 'width:110px', 'aria-label': 'Maximum (C$)' });
   const ringHolder = h('div');
   const tick = () => ringHolder.replaceChildren(ringSvg(Math.max(0, S.left) / 45));
   function render() {

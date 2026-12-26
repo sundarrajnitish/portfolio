@@ -36,8 +36,8 @@ Demos.register('arith', (el, { T, h, onLang, loop }) => {
   let A = 0xB7, B = 0x5D, st = stages(A, B), k = 0, playing = false, pT = 0;
   const svg = h('svg', { class: 'd-svg', viewBox: '0 0 600 210' });
   const info = h('div', { class: 'd-kpis' });
-  const inA = h('input', { class: 'd-input', type: 'number', min: 0, max: 255, value: A, style: 'width:80px', oninput: upd });
-  const inB = h('input', { class: 'd-input', type: 'number', min: 0, max: 255, value: B, style: 'width:80px', oninput: upd });
+  const inA = h('input', { class: 'd-input', type: 'number', min: 0, max: 255, value: A, style: 'width:80px', 'aria-label': 'A', oninput: upd });
+  const inB = h('input', { class: 'd-input', type: 'number', min: 0, max: 255, value: B, style: 'width:80px', 'aria-label': 'B', oninput: upd });
   const bPrev = h('button', { class: 'd-btn', onclick: () => { k = Math.max(0, k - 1); playing = false; draw(); } }, '◀');
   const bNext = h('button', { class: 'd-btn', onclick: () => { k = Math.min(st.length - 1, k + 1); playing = false; draw(); } }, '▶');
   const bPlay = h('button', { class: 'd-btn primary', onclick: () => { playing = !playing; if (playing && k === st.length - 1) k = 0; draw(); } });
