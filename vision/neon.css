@@ -1,0 +1,75 @@
+/* Neon at night, layered over vision.css. One tube colour per floor: power, silicon, autonomy, cloud.
+ * To go back to the blue page: remove this stylesheet and the "neon" class on <html>. */
+@property --lit { syntax: "<number>"; inherits: true; initial-value: 1; }
+.neon {
+  color-scheme: dark;
+  --field: #080919; --field-2: #0c0e26; --night: #0c0e26; --paper: #080919; --signal: #ff7a1a;
+  --t0: #ff7a1a; --t1: #ffd84a; --t2: #35f2a0; --t3: #3cc4ff; --tube: var(--t3);
+  --ink: #f3f5ff; --ink-2: #bcc3ea; --ink-3: #969dcc;
+  --hair: rgba(170, 182, 255, .26); --hair-2: rgba(170, 182, 255, .15); --glass-hi: rgba(170, 182, 255, .1);
+  --accent: #ff9440; --accent-2: #6fd4ff; --srm: #6fd4ff; --cu: #ffab5c;
+  --sign: "Tilt Neon", "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  transition: --lit .9s steps(5);
+}
+.neon.off, .neon.out { --field: #050611; --field-2: #070818; --lit: 0; transition: --lit .12s; }
+.neon .dark, .neon .demo, .neon .cert-sample { --accent: #ff9440; --accent-2: #6fd4ff; }
+.neon ::selection { background: var(--t3); color: #04121c; }
+
+/* lit lettering: a pale tube core in its own coloured glow; --lit takes the whole page's signs down in an outage */
+.neon .hero h1, .neon .sign, .neon .fig, .neon .pillar p.pillar-num, .neon .match-sum, .neon .cs-stats > div:nth-child(n) b {
+  font-family: var(--sign); font-weight: 400; font-stretch: normal; letter-spacing: -.01em;
+  color: color-mix(in srgb, color-mix(in srgb, var(--tube) 48%, #fff) calc(var(--lit) * 100%), #6d739c);
+  text-shadow: 0 0 .06em color-mix(in srgb, var(--tube) calc(var(--lit) * 100%), transparent), 0 0 .22em color-mix(in srgb, var(--tube) calc(var(--lit) * 75%), transparent), 0 0 .42em color-mix(in srgb, var(--tube) calc(var(--lit) * 55%), transparent);
+}
+.neon .hero h1 { --tube: var(--t3); font-size: clamp(52px, 6.6vw, 100px); line-height: 1; }
+.neon .hero-copy { --tube: var(--t3); }
+
+/* structure */
+.neon .nav { border-bottom: 1px solid var(--hair); } .neon .nav-links a:hover, .neon .nav-links a.on { border-color: var(--t3); }
+.neon .hero, .neon .ride, .neon .contact { background: radial-gradient(60% 70% at 72% 55%, #171a52 0, transparent 100%), var(--field); }
+.neon .ride { background: var(--field); }
+.neon .caps { background: var(--field-2); border-block: 1px solid var(--hair); }
+.neon .pill { background: none; color: #fff; border: 2px solid var(--tube); box-shadow: 0 0 14px color-mix(in srgb, var(--tube) calc(var(--lit) * 60%), transparent), inset 0 0 10px color-mix(in srgb, var(--tube) calc(var(--lit) * 35%), transparent); }
+.neon .pill:first-child { --tube: var(--t0); background: var(--t0); color: #14060a; } .neon .pill:hover { background: #fff; border-color: #fff; color: #080919; }
+.neon #cutA[aria-pressed="true"] { color: #080919; }
+.neon .floor-tag:nth-of-type(1) { --tube: var(--t0); } .neon .floor-tag:nth-of-type(2) { --tube: var(--t1); } .neon .floor-tag:nth-of-type(3) { --tube: var(--t2); } .neon .floor-tag:nth-of-type(4) { --tube: var(--t3); }
+.neon .floor-tag { color: color-mix(in srgb, var(--tube) 55%, #fff); } .neon .match .floor-tag b { color: var(--tube); } .neon .match .floor-tag.dim { color: var(--ink-3); }
+.neon .step:nth-child(2) { --tube: var(--t3); } .neon .step:nth-child(3) { --tube: var(--t2); } .neon .step:nth-child(4) { --tube: var(--t1); } .neon .step:nth-child(5) { --tube: var(--t0); }
+.neon .step-go { text-decoration-color: var(--tube); text-decoration-thickness: 2px; } .neon .step .market { border-color: var(--hair); }
+
+/* the wall of signs: layout is in vision.css */
+.neon .sec-sub { text-wrap: pretty; }
+.neon .sign { font-size: clamp(46px, 7.2vw, 104px); line-height: 1.05; }
+.signs li:nth-child(1), .signs li:nth-child(5) { --tube: var(--t0); } .signs li:nth-child(2), .signs li:nth-child(6) { --tube: var(--t2); } .signs li:nth-child(3) { --tube: var(--t3); } .signs li:nth-child(4) { --tube: var(--t1); }
+.neon .signs a { color: color-mix(in srgb, var(--tube) 60%, #fff); }
+.sign.cold { --lit: 0; } .sign.lit { animation: strike 1s steps(1); }
+@keyframes strike { 0%, 14%, 30% { --lit: 0; } 8%, 24% { --lit: .7; } 40% { --lit: .35; } 52%, 100% { --lit: 1; } }
+@media (max-width: 800px) { .neon .sign { font-size: clamp(38px, 12.6vw, 92px); } }
+
+/* threads: each carries its floor's colour */
+.neon #t-power { --tube: var(--t0); } .neon #t-silicon { --tube: var(--t1); } .neon #t-autonomy { --tube: var(--t2); } .neon #t-cloud { --tube: var(--t3); }
+.neon .thread-banner { background: radial-gradient(50% 80% at 74% 55%, color-mix(in srgb, var(--tube) 16%, transparent) 0, transparent 100%), var(--field-2); border-top: 3px solid color-mix(in srgb, var(--tube) 70%, #fff); box-shadow: 0 -4px 26px -4px color-mix(in srgb, var(--tube) calc(var(--lit) * 70%), transparent); }
+.neon .thread-tag { color: color-mix(in srgb, var(--tube) 60%, #fff); }
+.neon .thread-nav { border-top-color: var(--hair); } .neon .thread-nav a:nth-child(1) { --tube: var(--t0); } .neon .thread-nav a:nth-child(2) { --tube: var(--t1); } .neon .thread-nav a:nth-child(3) { --tube: var(--t2); } .neon .thread-nav a:nth-child(4) { --tube: var(--t3); }
+.neon .thread-nav a { border-bottom: 2px solid var(--tube); } .neon .thread-nav a:hover, .neon .thread-nav a::after { color: var(--tube); }
+.neon .thread .case-badge { color: color-mix(in srgb, var(--tube) 65%, #fff); } .neon .role-points li { border-top-color: var(--tube); }
+.neon .demo { border: 1px solid color-mix(in srgb, var(--tube) 45%, transparent); }
+.neon .links a { border-color: var(--hair); } .neon .links a:first-child { background: none; border-color: var(--tube); color: #fff; } .neon .links a:hover, .neon .links a:first-child:hover { background: #fff; border-color: #fff; color: #080919; }
+
+.neon .pillar { border-top-color: var(--tube); } .neon .pillar:nth-child(1) { --tube: var(--t0); } .neon .pillar:nth-child(2) { --tube: var(--t1); } .neon .pillar:nth-child(3) { --tube: var(--t3); }
+.neon .pillar p.pillar-num { font-size: clamp(38px, 4.4vw, 62px); }
+.neon .ai-stance { background: none; border: 2px solid var(--t3); box-shadow: 0 0 22px color-mix(in srgb, var(--t3) calc(var(--lit) * 45%), transparent), inset 0 0 22px color-mix(in srgb, var(--t3) calc(var(--lit) * 22%), transparent); }
+.neon .match { --tube: var(--t2); } .neon .scan { border-color: var(--t3); } .neon .picks button.on, .neon .cert-filters button.on { background: #fff; border-color: #fff; color: #080919; }
+.neon .d-btn.primary { color: #080919; } .neon .cs-stats > div:nth-child(1) { --tube: var(--t0); } .neon .cs-stats > div:nth-child(2) { --tube: var(--t1); } .neon .cs-stats > div:nth-child(3) { --tube: var(--t2); }
+.neon .cert-grid { border-top-color: var(--hair); } .neon .cred-item img, .neon .cert-body > img { filter: none; }
+.neon .foot { border-top: 1px solid var(--hair); }
+.neon .flash { animation-name: flash-night; } @keyframes flash-night { 0%, 45% { background: #1a1e55; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .neon .fig, .neon .pillar .pillar-num, .neon .cs-stats b { animation-name: warm; } } }
+@keyframes warm { from { --lit: 0; } }
+@media (max-width: 1290px) {                                                       /* one more link: the menu folds earlier */
+  .neon .nav { gap: 6px; } .neon #menu { display: block; }
+  .neon .nav-links { display: none; position: absolute; inset: 64px 0 auto; background: var(--field-2); flex-direction: column; padding: 10px 18px 20px; }
+  .neon .nav.open .nav-links { display: flex; } .neon .nav-links a { font-size: 18px; padding: 13px 0; border: 0; }
+}
+.neon #copyPack { min-height: 44px; background: none; border-color: var(--hair); color: #fff; font-weight: 600; font-size: 15px; } .neon #copyPack:hover { background: none; border-color: #fff; }
+.neon #cutA:hover { background: #ff9440; } .neon #postingInk mark { background-image: linear-gradient(#a34a00, #a34a00); } .neon #postingInk mark.gap { background: none; }
